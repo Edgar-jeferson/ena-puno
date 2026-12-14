@@ -1,0 +1,6 @@
+.Rhistory
+.RData
+.Rproj.user/
+.positron/
+data-raw/*
+!data-raw/LEEME.md
