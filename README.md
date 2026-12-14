@@ -7,15 +7,16 @@ Este repositorio aplica con datos reales de la **Encuesta Nacional Agropecuaria 
 
 ## Pregunta del ejemplo
 
-[Completar: qué se quiere predecir y por qué, por ejemplo «¿Se puede predecir si un productor puntano ... a partir de sus características?».]
+¿Se puede predecir si un productor agropecuario de Puno usó fertilizantes a partir de sus características (edad, educación, tamaño del hogar, parcelas, riego, crédito, capacitación, etc.)? Saber qué perfil adopta fertilizantes ayuda a pensar a quién llegan (o no) los programas de asistencia técnica.
 
-Variable objetivo (binaria): [completar con la variable elegida y qué valores cuentan como «sí»].
+Variable objetivo (binaria): `fertiliz` (usó fertilizantes). «Sí» = valor 1; «no» = valor 0. En Puno son 4 819 «sí» y 11 596 «no» de 16 415 productores (29,4 % «sí»).
 
 ## Datos
 
 - Fuente: microdatos de la ENA del INEI (Perú), 2014-2025, nivel de productor.
 - La base original (`.sav`) no se sube por su tamaño. Se coloca en `data-raw/` (ver `data-raw/LEEME.md`).
-- `data/ena_puno_modelo.csv` es la base ya filtrada a Puno, con la variable objetivo y los predictores que usa el análisis. Con ese archivo se puede reproducir todo desde el paso 03 sin la base original.
+- `data/ena_puno_modelo.csv` es la base ya filtrada a Puno (departamento `"21"`), con la variable objetivo y los 16 predictores que usa el análisis. Es una muestra estratificada de 9 999 de los 16 415 productores de Puno, para que la validación cruzada sea rápida. Con ese archivo se puede reproducir todo desde el paso 03 sin la base original.
+- Se excluyó `peso` (factor de expansión) porque no es una característica del productor.
 
 ## Estructura
 
@@ -68,23 +69,25 @@ Pasos de la receta: imputar numéricas (mediana o media), imputar categóricas (
 
 ## Resultados
 
-Se completan con lo que generan los scripts (carpeta `outputs/`).
+Los números salen de los scripts (carpeta `outputs/`). Validación cruzada de 5 pliegues sobre el 80 % de entrenamiento (7 999 filas).
 
 | Modelo | Exactitud en validación cruzada |
 |---|---|
-| KNN sin escalar | [completar] |
-| KNN con escalado dentro del pipeline | [completar] |
-| Regresión logística | [completar] |
-| KNN con búsqueda (imputación y k) | [completar] |
+| KNN sin escalar (k = 15) | 0,678 |
+| KNN con escalado dentro del pipeline (k = 15) | 0,676 |
+| Regresión logística | 0,707 |
+| KNN con búsqueda (mediana, k = 45) | 0,698 |
 
-Exactitud del modelo final en el conjunto de prueba: [completar] (`outputs/resultados_prueba.csv`).
+Exactitud del modelo final (KNN, mediana, k = 45) en el conjunto de prueba (2 000 filas): **0,690**, con AUC de 0,630 (`outputs/resultados_prueba.csv`).
+
+Referencia importante: responder siempre «no» acierta 70,7 % en la prueba (1 413 de 2 000). Ningún KNN supera esa referencia y la regresión logística (0,707 en validación cruzada) apenas la iguala.
 
 ## Interpretación
 
-- **Faltantes:** [completar con el porcentaje de faltantes, las columnas más afectadas y qué mecanismo parece (MCAR, MAR o MNAR) según `outputs/mecanismo_faltantes.csv`].
-- **Escalado:** [completar: si escalar mejoró el KNN y por qué, ya que el KNN se basa en distancias].
-- **Búsqueda:** [completar: mejor imputación y mejor k, y si la diferencia es grande o pequeña].
-- **Prueba final:** [completar: comparar con la validación cruzada y comentar la matriz de confusión].
+- **Faltantes:** casi no hay. Solo `parcelas` (22 filas, 0,22 %) y `lengua_originaria` (4 filas, 0,04 %) tienen valores faltantes; el resto de columnas está completo. En `parcelas`, el faltante se asocia con la variable objetivo (p = 0,020), lo que sugiere que no es MCAR sino probablemente MAR; con solo 22 casos la evidencia es débil. En `lengua_originaria` no hay asociación (p = 1), pero con 4 casos el contraste no es concluyente (`outputs/mecanismo_faltantes.csv`). Por la poca cantidad, la imputación casi no influye en los resultados.
+- **Escalado:** no mejoró. El KNN sin escalar tuvo 0,678 y con escalado 0,676; la diferencia (0,002) es menor que el error estándar (≈ 0,004). Aunque el KNN usa distancias y en teoría el escalado importa, aquí 12 de los 16 predictores son categorías (casi todas sí/no) que pasan a variables 0/1 y solo 4 son numéricos (`anio`, `edad`, `tam_hogar`, `parcelas`), así que el efecto es pequeño. Lo importante del pipeline es que el escalado se aprende solo con el entrenamiento de cada pliegue.
+- **Búsqueda:** la imputación casi no cambia nada (mediana 0,698 y media 0,697 con k = 45). Lo que sí importa es k: sube de 0,650 (k = 5) a 0,698 (k = 45). El mejor valor está en el borde de la malla, así que un k mayor podría rendir algo más; las mejoras son pequeñas.
+- **Prueba final:** 0,690 en la prueba frente a 0,698 en validación cruzada, es decir, resultados consistentes y sin señales de sobreajuste. Sin embargo, la matriz de confusión muestra que el modelo casi siempre responde «no»: de 587 productores que sí usaron fertilizantes solo detecta 53 (9 %), y falla 87 de los 1 413 que no (`outputs/matriz_confusion.png`). Con AUC entre 0,60 y 0,63, las características disponibles predicen poco; la exactitud no supera la referencia de 70,7 %.
 - **Fuga de información:** con 50 observaciones y 5000 variables de puro ruido, elegir variables con todos los datos antes de validar da una exactitud casi perfecta, y hacerlo dentro de cada pliegue da una cercana al azar (`outputs/fuga_ruido_puro.csv`).
 
 ## Referencias
