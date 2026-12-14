@@ -1,0 +1,7 @@
+modelo,.metric,.estimate
+KNN sin escalar (k = 15),accuracy,0.684
+KNN sin escalar (k = 15),roc_auc,0.6002621073965164
+KNN con escalado (k = 15),accuracy,0.6875
+KNN con escalado (k = 15),roc_auc,0.6008703557016798
+"KNN final (k = 45, imputación median)",accuracy,0.6895
+"KNN final (k = 45, imputación median)",roc_auc,0.6298619173867386
