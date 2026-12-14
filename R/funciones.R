@@ -24,7 +24,7 @@ leer_ena_puno <- function() {
          "y ajusta ARCHIVO_ENA en R/00_config.R")
   }
   datos <- haven::read_sav(ARCHIVO_ENA)
-  datos <- haven::zap_empty(datos)
+  datos <- purrr::modify_if(datos, is.character, haven::zap_empty)
   col <- if (!is.null(COL_DPTO)) COL_DPTO else encontrar_col_dpto(datos, ETIQUETA_DPTO)
   if (is.na(col) || !col %in% names(datos)) {
     stop("No pude identificar la columna de departamento. Escribe su nombre en COL_DPTO ",
@@ -82,7 +82,7 @@ crear_receta <- function(datos, escalar = TRUE, imputacion = c("median", "mean")
 }
 
 modelo_knn <- function(vecinos = 15) {
-  parsnip::nearest_neighbor(neighbors = vecinos) |>
+  parsnip::nearest_neighbor(neighbors = !!vecinos) |>
     parsnip::set_engine("kknn") |>
     parsnip::set_mode("classification")
 }

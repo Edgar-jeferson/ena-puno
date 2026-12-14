@@ -8,20 +8,20 @@ ARCHIVO_ENA <- "data-raw/ena_2014_2025_productor.sav"
 # 2. Cómo identificar Puno. Con NULL el código busca solo una columna de departamento
 #    cuyas etiquetas incluyan "PUNO". Si no la encuentra, escribe el nombre de la columna
 #    en COL_DPTO (y, si la columna tiene códigos, el código de Puno en COD_DPTO, por ejemplo 21).
-COL_DPTO      <- NULL
-COD_DPTO      <- NULL
+COL_DPTO      <- "departamento"
+COD_DPTO      <- "21"      # código de Puno
 ETIQUETA_DPTO <- "PUNO"
 
 # 3. Variable objetivo (binaria). TARGET_VAR es la columna del .sav y TARGET_UNO son los
 #    valores (códigos o etiquetas) que cuentan como "sí"; todo lo demás cuenta como "no".
 #    Ejemplo (inventado, reemplázalo): TARGET_VAR <- "P101"; TARGET_UNO <- 1
-TARGET_VAR <- NULL
-TARGET_UNO <- NULL
+TARGET_VAR <- "fertiliz"   # usó fertilizantes
+TARGET_UNO <- 1
 
 # 4. Predictores. NULL = selección automática (ver R/02_preparar_datos.R).
 #    Revisa que ningún predictor contenga o "adelante" la respuesta (fuga por la respuesta).
 PREDICTORES <- NULL
-EXCLUIR     <- character(0)   # columnas que quieras sacar, por ejemplo c("P105", "P203")
+EXCLUIR     <- c("peso")      # factor de expansión: no es una característica del productor
 
 # 5. Parámetros del análisis
 MAX_FALTANTES      <- 0.60    # se descartan columnas con más de 60 % de faltantes
