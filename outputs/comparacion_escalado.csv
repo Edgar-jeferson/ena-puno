@@ -1,0 +1,7 @@
+.metric,.estimator,mean,n,std_err,.config,modelo
+accuracy,binary,0.6775851595059217,5,0.0036365088656512105,pre0_mod0_post0,KNN sin escalar
+roc_auc,binary,0.6068454202886426,5,0.0034233274253835885,pre0_mod0_post0,KNN sin escalar
+accuracy,binary,0.6763351591152965,5,0.00438886366431866,pre0_mod0_post0,KNN con pipeline (escalado)
+roc_auc,binary,0.6057928042439202,5,0.002958941840374691,pre0_mod0_post0,KNN con pipeline (escalado)
+accuracy,binary,0.7073375872900731,5,0.0014580063122604167,pre0_mod0_post0,Regresión logística
+roc_auc,binary,0.6224274095296294,5,0.0019490571311164236,pre0_mod0_post0,Regresión logística
