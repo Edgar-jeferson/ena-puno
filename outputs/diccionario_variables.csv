@@ -1,0 +1,21 @@
+variable,etiqueta,clase,n_unicos,pct_faltante
+anio,Año de la encuesta,numeric,10,0
+departamento,Código de departamento,character,1,0
+conglomerado,Conglomerado/segmento (ubigeo + código),character,1898,0
+peso,Factor de expansión del productor,numeric,6771,0
+credito,Obtuvo crédito en los últimos 12 meses,haven_labelled,2,0
+mujer,Productora mujer,haven_labelled,2,0
+edad,Edad del productor (años),numeric,81,0
+educ,Nivel educativo del productor,haven_labelled,4,0
+lengua_originaria,"Lengua materna originaria (quechua, aymara u otra nativa)",haven_labelled,2,0
+tam_hogar,Número de miembros del hogar,numeric,14,0
+parcelas,Número de parcelas que conduce,numeric,57,0.2
+riego,Al menos un cultivo con riego (no solo lluvia),haven_labelled,2,0
+titulo,Al menos una parcela con título inscrito en registros públicos,haven_labelled,2,0
+pecuaria,Realiza actividad pecuaria,haven_labelled,2,0
+semilla,Usó semilla certificada,haven_labelled,2,0
+fertiliz,Usó fertilizantes,haven_labelled,2,0
+capacita,Recibió capacitación (últimos 3 años),haven_labelled,2,0
+asist,Recibió asistencia técnica (últimos 3 años),haven_labelled,2,0
+asoc,"Pertenece a asociación, cooperativa o comité",haven_labelled,2,0
+region,Región natural,haven_labelled,2,0
