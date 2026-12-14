@@ -1,0 +1,16 @@
+anio
+credito
+mujer
+edad
+educ
+lengua_originaria
+tam_hogar
+parcelas
+riego
+titulo
+pecuaria
+semilla
+capacita
+asist
+asoc
+region
